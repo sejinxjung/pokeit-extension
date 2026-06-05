@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.4-8c6ff7?style=flat-square" alt="Version 0.2.4" />
+  <img src="https://img.shields.io/badge/version-0.3.0-8c6ff7?style=flat-square" alt="Version 0.3.0" />
   <img src="https://img.shields.io/badge/chrome-extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension" />
 </p>
 
@@ -61,8 +61,10 @@ One click copies all notes with full component context. Paste into Claude Code, 
 | **Computed Styles** | Shows resolved CSS values and detects spacing overlaps between parent and child. 계산된 CSS 값을 보여주고, 부모-자식 간 간격 겹침도 감지합니다. |
 | **Keyboard Navigation** | Use `↑` `↓` to traverse parent/child elements without re-clicking. `↑` `↓` 키로 부모/자식 요소를 마우스 없이 탐색할 수 있습니다. |
 | **Smart Class Filter** | Filters out hashed class names (CSS Modules, styled-components, Emotion, StyleX) and shows clean Tailwind utilities. 해시된 클래스명은 자동 필터링하고, Tailwind 유틸리티는 깔끔하게 보여줍니다. |
-| **QA Notes** | Leave plain-language notes on any element. Notes are grouped per Page (panel pins the current page to the top with a `here` badge) and persist across reloads. 아무 요소에나 메모를 남길 수 있고, Page별로 그룹핑되어 저장됩니다. 패널에선 지금 보고 있는 페이지가 `here` 배지와 함께 맨 위로 올라옵니다. 새로고침해도 날아가지 않습니다. |
-| **One-Click Copy** | Exports notes grouped per Page — each group carries its own URL header, long element text truncated at 60 chars. Tree, styles, and source paths included, formatted for AI agents. 복사하면 Page별로 그룹핑되어 각 그룹마다 자기 URL이 박힙니다. 긴 텍스트는 60자에서 자동 줄임. 트리·스타일·소스 경로까지 AI 에이전트용 포맷으로 출력됩니다. |
+| **QA Notes** | Leave plain-language notes on any element. Notes are scoped per `pathname + query state + hash` so `?tab=weekly` and `?tab=monthly` keep separate buckets, while tracking parameters (`utm_*`, `gclid`, `fbclid`, …) are auto-stripped. SPA route changes via `pushState` are detected, so the panel always reflects the current view. 아무 요소에나 메모를 남길 수 있고, `pathname + 쿼리스트링 + hash` 단위로 분리되어 저장됩니다 — `?tab=weekly`와 `?tab=monthly`는 서로 다른 버킷이고, `utm_*` 같은 트래킹 파라미터는 자동으로 무시됩니다. SPA 라우트 변경(`pushState`)도 감지해서 패널이 항상 현재 화면 컨텍스트를 보여줍니다. |
+| **One-Click Copy** | Copies the URL, full component tree, computed styles, inner text (auto-extracted even for wrapper divs), saved notes, AND whatever you're still typing in the input — formatted for AI agents. The output header is a natural-language phrase so the AI reads it as feedback context rather than as a project label. URL, 컴포넌트 트리, 스타일, 내부 텍스트(래퍼 div여도 자동 추출), 저장된 노트, 그리고 아직 Enter 안 누른 입력 중인 메모까지 한 번에 복사됩니다. AI 에이전트가 정확히 "QA 피드백"으로 인식하도록 자연어 헤더로 출력합니다. |
+| **Disabled buttons inspectable** | Elements with `disabled`, `aria-disabled`, or `pointer-events: none` are skipped by the browser's hit-testing, so most inspectors grab the parent instead. POKEIT walks inside the parent to select the actual hit-blocked element — without affecting normal selection. `disabled` · `aria-disabled` · `pointer-events: none` 요소는 보통의 인스펙터가 부모만 잡지만, POKEIT은 부모 안쪽을 직접 훑어서 그 요소를 정확히 선택합니다. 일반 선택 동작에는 영향 없습니다. |
+| **Style-isolated UI** | The extension's panel and popups always render in system font, immune to the host page's global `* { font-family }` or letter-spacing rules. 페이지의 글로벌 CSS(`*` 셀렉터, letter-spacing 등)가 익스텐션 UI로 새어들어오지 못하도록 격리해서, 어떤 사이트에서도 일관된 시스템 폰트로 표시됩니다. |
 | **Screenshot** | Download a screenshot of the current page with one click from the QA panel. QA 패널에서 클릭 한 번으로 현재 페이지 스크린샷을 저장할 수 있습니다. |
 | **Zero Config** | Works on any React site — production or localhost. No project setup required. 어떤 React 사이트든 바로 동작합니다. 프로젝트별 설정이 필요 없습니다. |
 
