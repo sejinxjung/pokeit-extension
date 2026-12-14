@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.0-8c6ff7?style=flat-square" alt="Version 0.3.0" />
+  <img src="https://img.shields.io/badge/version-0.3.1-8c6ff7?style=flat-square" alt="Version 0.3.1" />
   <img src="https://img.shields.io/badge/chrome-extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension" />
 </p>
 
@@ -75,6 +75,9 @@ One click copies all notes with full component context. Paste into Claude Code, 
 **[Chrome Web Store](https://chromewebstore.google.com/detail/pokeit-%E2%80%94-visual-qa-inspec/dbjfemfcgaebmpnkppokcokefnihealm)** — 클릭 한 번이면 끝!
 
 수동 설치를 원하시면 [pokeit-extension.zip](./pokeit-extension.zip)을 다운로드해서 `chrome://extensions` → 개발자 모드 → 압축해제된 확장 프로그램 로드로 설치할 수 있습니다.
+
+To use POKEIT on local HTML files (`file://`), open the extension's **Details** and turn on **Allow access to file URLs**.
+로컬 HTML 파일(`file://`)에서 쓰려면 확장 프로그램 **세부정보**에서 **파일 URL에 대한 액세스 허용**을 켜 주세요.
 
 ---
 
